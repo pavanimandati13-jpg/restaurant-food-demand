@@ -1,0 +1,9 @@
+This folder will contain the trained model files after you run:
+    python train_model.py
+
+Files that will appear here:
+- food_demand_model.keras
+- scaler_X.pkl
+- scaler_y.pkl
+- encoders.pkl
+- feature_columns.pkl

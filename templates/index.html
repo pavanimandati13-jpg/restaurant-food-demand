@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Food Demand Prediction</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+  <div class="page">
+
+    <header class="header">
+      <h1>🍽️ Restaurant Food Demand Prediction</h1>
+      <p class="subtitle">Deep Learning powered order forecasting for restaurants</p>
+    </header>
+
+    <main class="card">
+
+      {% if error %}
+        <div class="alert alert-error">
+          ⚠️ {{ error }}
+        </div>
+      {% endif %}
+
+      <form action="/predict" method="POST" class="form-grid">
+
+        <div class="form-group">
+          <label for="day_of_week">Day of Week</label>
+          <select name="day_of_week" id="day_of_week" required>
+            {% for day in days %}
+              <option value="{{ day }}"
+                {% if form_values and form_values.day_of_week == day %}selected{% endif %}>
+                {{ day }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="month">Month</label>
+          <select name="month" id="month" required>
+            {% for m in months %}
+              <option value="{{ m }}"
+                {% if form_values and form_values.month == m %}selected{% endif %}>
+                {{ m }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="is_weekend">Weekend?</label>
+          <select name="is_weekend" id="is_weekend" required>
+            <option value="No"  {% if form_values and form_values.is_weekend == "No" %}selected{% endif %}>No</option>
+            <option value="Yes" {% if form_values and form_values.is_weekend == "Yes" %}selected{% endif %}>Yes</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="is_holiday">Holiday?</label>
+          <select name="is_holiday" id="is_holiday" required>
+            <option value="No"  {% if form_values and form_values.is_holiday == "No" %}selected{% endif %}>No</option>
+            <option value="Yes" {% if form_values and form_values.is_holiday == "Yes" %}selected{% endif %}>Yes</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="weather">Weather</label>
+          <select name="weather" id="weather" required>
+            {% for w in weathers %}
+              <option value="{{ w }}"
+                {% if form_values and form_values.weather == w %}selected{% endif %}>
+                {{ w }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="food_category">Food Category</label>
+          <select name="food_category" id="food_category" required>
+            {% for f in food_categories %}
+              <option value="{{ f }}"
+                {% if form_values and form_values.food_category == f %}selected{% endif %}>
+                {{ f }}
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="previous_day_orders">Previous Day Orders</label>
+          <input type="number" min="0" step="1" name="previous_day_orders" id="previous_day_orders"
+                 placeholder="e.g. 120"
+                 value="{{ form_values.previous_day_orders if form_values else '' }}" required>
+        </div>
+
+        <div class="form-group">
+          <label for="number_of_customers">Number of Customers</label>
+          <input type="number" min="0" step="1" name="number_of_customers" id="number_of_customers"
+                 placeholder="e.g. 80"
+                 value="{{ form_values.number_of_customers if form_values else '' }}" required>
+        </div>
+
+        <div class="form-group form-group-full">
+          <button type="submit" class="predict-btn">Predict Food Demand</button>
+        </div>
+
+      </form>
+
+      {% if prediction is not none %}
+        <div class="result-box">
+          <p class="result-label">Predicted Food Demand:</p>
+          <p class="result-value">{{ prediction }} orders</p>
+        </div>
+      {% endif %}
+
+    </main>
+
+    <footer class="footer">
+      <p>Final Year Project &middot; Built with TensorFlow/Keras, Flask &amp; Scikit-learn</p>
+    </footer>
+
+  </div>
+
+</body>
+</html>
